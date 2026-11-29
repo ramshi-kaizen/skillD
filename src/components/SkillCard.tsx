@@ -3,8 +3,11 @@ import {
   ArrowBigUp,
   ArrowUpRight,
   Bookmark,
+  Check,
+  Copy,
   MessageSquare,
 } from "lucide-react";
+import { useState } from "react";
 
 const SkillCard = ({
   createdAt,
@@ -14,6 +17,18 @@ const SkillCard = ({
   category,
   title,
 }: SkillRecord) => {
+
+  const [copied, setCopied] = useState(false);
+  const handleCopy = async () => {
+		try {
+			await navigator.clipboard.writeText(installCommand);
+			setCopied(true);
+			setTimeout(() => setCopied(false), 2000);
+		} catch {
+			setCopied(false);
+		}
+	};
+
   return (
     <article className="skill-card">
       <Link
@@ -67,9 +82,11 @@ const SkillCard = ({
           <button
             type="button"
             className="copy"
-
+            onClick={handleCopy}
             aria-label="Copy install command"
-          ></button>
+          >
+            {copied ? <Check size={16} /> : <Copy size={16} />}
+          </button>
         </div>
 
         <div className="footer">
