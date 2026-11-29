@@ -1,3 +1,4 @@
+import { usePostHog } from "@posthog/react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Terminal } from "lucide-react";
 import SkillCard from "#/components/SkillCard";
@@ -6,9 +7,7 @@ import { dummySkills } from "#/lib/dummy-skills";
 export const Route = createFileRoute("/")({ component: Home });
 
 function Home() {
-  const latestSkills = [...dummySkills].sort((a, b) =>
-    (b.createdAt ?? "").localeCompare(a.createdAt ?? ""),
-  );
+  const posthog = usePostHog();
 
   return (
     <div id="home">
@@ -26,11 +25,19 @@ function Home() {
         </div>
 
         <div className="actions">
-          <Link to="/skills" className="btn-primary">
+          <Link
+            to="/skills"
+            className="btn-primary"
+            onClick={() => posthog.capture("registry_browse_started")}
+          >
             <Terminal size={18} />
             <span>Browse Registry</span>
           </Link>
-          <Link to="/skills/new" className="btn-secondary">
+          <Link
+            to="/skills/new"
+            className="btn-secondary"
+            onClick={() => posthog.capture("skill_publish_started")}
+          >
             Publish Skill
           </Link>
         </div>
