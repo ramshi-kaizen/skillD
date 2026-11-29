@@ -8,6 +8,7 @@ import {
   MessageSquare,
 } from "lucide-react";
 import { useState } from "react";
+import { usePostHog } from "@posthog/react";
 
 const SkillCard = ({
   createdAt,
@@ -16,12 +17,20 @@ const SkillCard = ({
   tags,
   category,
   title,
+  id,
+  slug,
 }: SkillRecord) => {
-
+  const posthog = usePostHog();
   const [copied, setCopied] = useState(false);
+  const skillProperties = {
+    skill_id: id,
+    skill_slug: slug,
+    skill_category: category,
+  };
   const handleCopy = async () => {
 		try {
 			await navigator.clipboard.writeText(installCommand);
+			posthog.capture("skill_install_command_copied", skillProperties);
 			setCopied(true);
 			setTimeout(() => setCopied(false), 2000);
 		} catch {
@@ -36,6 +45,7 @@ const SkillCard = ({
         tabIndex={-1}
         aria-label={`Open ${title}`}
         className="overlay"
+        onClick={() => posthog.capture("skill_opened", skillProperties)}
       />
 
       <div className="chrome">
@@ -67,7 +77,11 @@ const SkillCard = ({
         </div>
 
         <div className="summary">
-          <Link to="/skills" className="title-link">
+          <Link
+            to="/skills"
+            className="title-link"
+            onClick={() => posthog.capture("skill_opened", skillProperties)}
+          >
             <h3>{title}</h3>
           </Link>
 
@@ -106,7 +120,7 @@ const SkillCard = ({
               to="/skills"
               className="open"
               title={`Open ${title}`}
-              onClick={() => {}}
+              onClick={() => posthog.capture("skill_opened", skillProperties)}
             >
               <span>Open</span>
               <ArrowUpRight size={14} />
