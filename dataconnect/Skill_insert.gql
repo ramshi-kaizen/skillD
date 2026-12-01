@@ -1,0 +1,7 @@
+# This is a file for you to write an un-named mutation. 
+# Only one un-named mutation is allowed per file.
+mutation {
+  skill_insert(
+    data: {id: "11111111222233334444555555555558", authorClerkId: "user_3CLZ0L3GW8crLjOscRIEGlukYn0", createdAt: "2026-11-30T08:12:51.624Z", description: "Generates unit and edge-case tests for a given function, covering boundary values and error paths.", installCommand: "npx skilld add test-case-generator", promptConfig: "You are a professional testing engineer", tags: ["testing", "vitest", "coverage"], title: "Test Case Generator", usageExample: "Review the code and write test cases."}
+  )
+}
