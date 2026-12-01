@@ -1,3 +1,4 @@
+import { usePostHog } from "@posthog/react";
 import { Link } from "@tanstack/react-router";
 import {
   ArrowBigUp,
@@ -8,7 +9,6 @@ import {
   MessageSquare,
 } from "lucide-react";
 import { useState } from "react";
-import { usePostHog } from "@posthog/react";
 
 const SkillCard = ({
   createdAt,
@@ -28,15 +28,15 @@ const SkillCard = ({
     skill_category: category,
   };
   const handleCopy = async () => {
-		try {
-			await navigator.clipboard.writeText(installCommand);
-			posthog.capture("skill_install_command_copied", skillProperties);
-			setCopied(true);
-			setTimeout(() => setCopied(false), 2000);
-		} catch {
-			setCopied(false);
-		}
-	};
+    try {
+      await navigator.clipboard.writeText(installCommand);
+      posthog.capture("skill_install_command_copied", skillProperties);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      setCopied(false);
+    }
+  };
 
   return (
     <article className="skill-card">
