@@ -9,23 +9,27 @@ import {
   MessageSquare,
 } from "lucide-react";
 import { useState } from "react";
+import type { GetSkillsData } from "#/dataconnect-generated";
+
+type SkillCardProps = GetSkillsData["skills"][number];
 
 const SkillCard = ({
   createdAt,
   description,
   installCommand,
   tags,
-  category,
   title,
-  id,
-  slug,
-}: SkillRecord) => {
+  author,
+}: SkillCardProps) => {
   const posthog = usePostHog();
   const [copied, setCopied] = useState(false);
+
+  const category = tags[0] ?? "General";
+
   const skillProperties = {
-    skill_id: id,
-    skill_slug: slug,
+    skill_title: title,
     skill_category: category,
+    install_command: installCommand,
   };
   const handleCopy = async () => {
     try {
@@ -62,9 +66,9 @@ const SkillCard = ({
       <div className="body">
         <div className="meta">
           <div className="author">
-            <img src={"/logo512.png"} alt={`authoravatar`} className="avatar" />
+            <img src={author.imageUrl || "/logo512.png"} alt={`authoravatar`} className="avatar" />
             <div className="author-copy">
-              <p>Ramshi</p>
+              <p>{author.username}</p>
               <p>
                 {createdAt
                   ? new Date(createdAt as string).toLocaleDateString()
@@ -112,6 +116,7 @@ const SkillCard = ({
 
             <div className="comments">
               <MessageSquare size={14} />
+              <span>{author.email ? 1 : 0}</span>
             </div>
           </div>
 

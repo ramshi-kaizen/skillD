@@ -1,13 +1,37 @@
 import { usePostHog } from "@posthog/react";
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { createServerFn } from "@tanstack/react-start";
 import { Terminal } from "lucide-react";
 import SkillCard from "#/components/SkillCard";
+import { getSkills } from "#/dataconnect-generated";
 import { dummySkills } from "#/lib/dummy-skills";
+import { dataConnect } from "#/lib/firebase";
 
-export const Route = createFileRoute("/")({ component: Home });
+const getSkillsFn = createServerFn({
+  method: "GET",
+}).handler(async () => {
+  try {
+    const { data } = await getSkills(dataConnect, {
+      searchTerm: "",
+      limit: 10,
+    });
+
+    return data.skills;
+  } catch (error) {
+    console.error(error);
+    return [];
+  }
+});
+
+export const Route = createFileRoute("/")({
+  component: Home,
+  loader: () => getSkillsFn(),
+});
 
 function Home() {
   const posthog = usePostHog();
+
+  const skills = Route.useLoaderData();
 
   return (
     <div id="home">
@@ -54,9 +78,9 @@ function Home() {
         </div>
 
         <div>
-          {dummySkills.length > 0 ? (
+          {skills.length > 0 ? (
             <div className="skills-grid">
-              {dummySkills.map((skill) => (
+              {skills.map((skill) => (
                 <SkillCard key={skill.id} {...skill} />
               ))}
             </div>
